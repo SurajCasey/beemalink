@@ -180,7 +180,7 @@ const Footer = () => {
 
               {/* Phone */}
               <a
-                href="tel:+9779768567022"
+                href="tel:+9779715000603"
                 className="
                   flex items-center gap-3
                   text-sm text-white/80
@@ -194,7 +194,7 @@ const Footer = () => {
                   className="shrink-0"
                 />
 
-                +977 9768567022
+                +977 9715000603
               </a>
             </div>
 
