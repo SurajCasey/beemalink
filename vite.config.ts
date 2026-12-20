@@ -35,13 +35,15 @@ function mobileFavicons(): Plugin {
     },
     transformIndexHtml: {
       order: 'post',
-      handler() {
-        return [
-          { tag: 'link', attrs: { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48' }, injectTo: 'head' },
-          { tag: 'link', attrs: { rel: 'icon', type: 'image/png', href: '/favicon-48.png', sizes: '48x48' }, injectTo: 'head' },
-          { tag: 'link', attrs: { rel: 'icon', type: 'image/png', href: '/favicon-192.png', sizes: '192x192' }, injectTo: 'head' },
-          { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' }, injectTo: 'head' },
-        ]
+      handler(html) {
+        // Use one canonical, crawlable PNG favicon for search engines and browsers.
+        return {
+          html: html.replace(/<link\b[^>]*\brel=["']icon["'][^>]*>/gi, ''),
+          tags: [
+            { tag: 'link', attrs: { rel: 'icon', type: 'image/png', href: '/favicon-192.png', sizes: '192x192' }, injectTo: 'head-prepend' },
+            { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' }, injectTo: 'head' },
+          ],
+        }
       },
     },
   }
